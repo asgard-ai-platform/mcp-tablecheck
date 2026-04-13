@@ -1,0 +1,175 @@
+{
+  "mcp_server": "mcp-tablecheck",
+  "version": "0.1.0",
+  "platform": "TableCheck",
+  "auth_pattern": "A",
+  "auth_method": "API Key via AUTHORIZATION header",
+  "base_url": "https://api.tablecheck.com",
+  "total_tools": 84,
+  "categories": [
+    {
+      "id": 1,
+      "name": "Directory",
+      "api_prefix": "/api/directory/v1",
+      "file": "directory_tools.py",
+      "tools": [
+        {"name": "search_shops", "method": "GET", "endpoint": "/shops", "type": "query", "description": "搜尋餐廳列表，支援地理位置、料理類型、預算篩選"},
+        {"name": "get_shop", "method": "GET", "endpoint": "/shops/{shop_id}", "type": "query", "description": "取得單一餐廳詳細資訊"},
+        {"name": "get_cuisines", "method": "GET", "endpoint": "/cuisines", "type": "query", "description": "取得所有料理類型列表"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Availability",
+      "api_prefix": "/api/availability/v1",
+      "file": "availability_tools.py",
+      "tools": [
+        {"name": "search_availability", "method": "GET", "endpoint": "/shops", "type": "query", "description": "跨餐廳搜尋可訂位時段"},
+        {"name": "get_shop_availability", "method": "GET", "endpoint": "/shops/{shop_id}", "type": "query", "description": "取得單一餐廳可訂位時段"},
+        {"name": "get_timetable", "method": "GET", "endpoint": "/timetable/{shop_id}", "type": "query", "description": "取得餐廳時間表（每日可訂位時段）"},
+        {"name": "get_calendar", "method": "GET", "endpoint": "/calendar/{shop_id}", "type": "query", "description": "取得餐廳日曆（日期級可訂位狀態）"},
+        {"name": "get_availability_tables", "method": "GET", "endpoint": "/availability_tables/{shop_id}", "type": "query", "description": "取得餐廳可用桌位組合"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Booking",
+      "api_prefix": "/api/booking/v1",
+      "file": "booking_tools.py",
+      "tools": [
+        {"name": "create_blockage", "method": "POST", "endpoint": "/blockages", "type": "write", "description": "建立訂位鎖位（預留座位）"},
+        {"name": "update_blockage", "method": "PUT", "endpoint": "/blockages/{blockage_id}", "type": "write", "description": "更新訂位鎖位"},
+        {"name": "delete_blockage", "method": "DELETE", "endpoint": "/blockages/{blockage_id}", "type": "write", "description": "刪除訂位鎖位"},
+        {"name": "get_reservations", "method": "GET", "endpoint": "/reservations", "type": "query", "description": "取得訂位列表"},
+        {"name": "get_reservation", "method": "GET", "endpoint": "/reservations/{reservation_id}", "type": "query", "description": "取得單一訂位詳情"},
+        {"name": "create_reservation", "method": "POST", "endpoint": "/reservations", "type": "write", "description": "建立新訂位"},
+        {"name": "update_reservation", "method": "PUT", "endpoint": "/reservations/{reservation_id}", "type": "write", "description": "更新訂位資訊"},
+        {"name": "cancel_reservation", "method": "DELETE", "endpoint": "/reservations/{reservation_id}", "type": "write", "description": "取消訂位"},
+        {"name": "get_reservation_flags", "method": "GET", "endpoint": "/reservation_flags", "type": "query", "description": "取得訂位標記列表"},
+        {"name": "get_booking_shops", "method": "GET", "endpoint": "/shops", "type": "query", "description": "取得可訂位餐廳列表"}
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Web Booking",
+      "api_prefix": "/api/web_booking/v1",
+      "file": "web_booking_tools.py",
+      "tools": [
+        {"name": "get_web_reservations", "method": "GET", "endpoint": "/reservations", "type": "query", "description": "取得消費者端訂位列表"},
+        {"name": "get_web_reservation", "method": "GET", "endpoint": "/reservations/{reservation_id_or_ref}", "type": "query", "description": "取得消費者端訂位詳情（支援 ID 或參考編號）"}
+      ]
+    },
+    {
+      "id": 5,
+      "name": "CRM",
+      "api_prefix": "/api/crm/v1",
+      "file": "crm_tools.py",
+      "tools": [
+        {"name": "get_crm_reservations", "method": "GET", "endpoint": "/reservations", "type": "query", "description": "取得 CRM 訂位列表（含 POS 消費紀錄）"},
+        {"name": "create_crm_reservation", "method": "POST", "endpoint": "/reservations", "type": "write", "description": "透過 CRM 建立訂位"},
+        {"name": "get_crm_reservation", "method": "GET", "endpoint": "/reservations/{reservation_id}", "type": "query", "description": "取得 CRM 訂位詳情"},
+        {"name": "update_crm_reservation", "method": "PUT", "endpoint": "/reservations/{reservation_id}", "type": "write", "description": "更新 CRM 訂位"},
+        {"name": "get_crm_reservation_flags", "method": "GET", "endpoint": "/reservation_flags", "type": "query", "description": "取得 CRM 訂位標記列表"},
+        {"name": "get_customers", "method": "GET", "endpoint": "/customers", "type": "query", "description": "取得顧客列表"},
+        {"name": "create_customer", "method": "POST", "endpoint": "/customers", "type": "write", "description": "建立新顧客（含 PII 資料）"},
+        {"name": "get_customer", "method": "GET", "endpoint": "/customers/{customer_id}", "type": "query", "description": "取得顧客詳情（含 PII 資料）"},
+        {"name": "update_customer", "method": "PUT", "endpoint": "/customers/{customer_id}", "type": "write", "description": "更新顧客資料"},
+        {"name": "delete_customer", "method": "DELETE", "endpoint": "/customers/{customer_id}", "type": "write", "description": "刪除顧客"},
+        {"name": "search_customers", "method": "POST", "endpoint": "/customer_search", "type": "query", "description": "進階搜尋顧客（支援訂位歷史、POS 消費、會員條件篩選）"},
+        {"name": "get_memberships", "method": "GET", "endpoint": "/memberships", "type": "query", "description": "取得會員資格列表"},
+        {"name": "create_membership", "method": "POST", "endpoint": "/memberships", "type": "write", "description": "建立會員資格"},
+        {"name": "get_membership", "method": "GET", "endpoint": "/memberships/{membership_id}", "type": "query", "description": "取得會員資格詳情"},
+        {"name": "update_membership", "method": "PUT", "endpoint": "/memberships/{membership_id}", "type": "write", "description": "更新會員資格"},
+        {"name": "delete_membership", "method": "DELETE", "endpoint": "/memberships/{membership_id}", "type": "write", "description": "刪除會員資格"},
+        {"name": "get_membership_programs", "method": "GET", "endpoint": "/membership_programs", "type": "query", "description": "取得會員計畫列表"},
+        {"name": "get_crm_shops", "method": "GET", "endpoint": "/shops", "type": "query", "description": "取得 CRM 餐廳列表"},
+        {"name": "get_franchises", "method": "GET", "endpoint": "/franchises", "type": "query", "description": "取得連鎖品牌列表"}
+      ]
+    },
+    {
+      "id": 6,
+      "name": "POS",
+      "api_prefix": "/api/pos/v1",
+      "file": "pos_tools.py",
+      "tools": [
+        {"name": "get_pos_shops", "method": "GET", "endpoint": "/shops", "type": "query", "description": "取得 POS 餐廳列表"},
+        {"name": "get_pos_journals", "method": "GET", "endpoint": "/shops/{shop_id}/pos_journals", "type": "query", "description": "取得 POS 帳單列表"},
+        {"name": "create_pos_journal", "method": "POST", "endpoint": "/shops/{shop_id}/pos_journals", "type": "write", "description": "建立 POS 帳單"},
+        {"name": "get_pos_journal", "method": "GET", "endpoint": "/shops/{shop_id}/pos_journals/{pos_journal_id}", "type": "query", "description": "取得 POS 帳單詳情"},
+        {"name": "update_pos_journal", "method": "PUT", "endpoint": "/shops/{shop_id}/pos_journals/{pos_journal_id}", "type": "write", "description": "更新 POS 帳單"},
+        {"name": "delete_pos_journal", "method": "DELETE", "endpoint": "/shops/{shop_id}/pos_journals/{pos_journal_id}", "type": "write", "description": "刪除 POS 帳單"},
+        {"name": "void_pos_journal", "method": "POST", "endpoint": "/shops/{shop_id}/pos_journals/void", "type": "write", "description": "作廢 POS 帳單"},
+        {"name": "get_pos_reservations", "method": "GET", "endpoint": "/shops/{shop_id}/reservations", "type": "query", "description": "取得 POS 訂位列表"},
+        {"name": "get_pos_reservation", "method": "GET", "endpoint": "/shops/{shop_id}/reservations/{reservation_id}", "type": "query", "description": "取得 POS 訂位詳情"},
+        {"name": "get_pos_tables", "method": "GET", "endpoint": "/shops/{shop_id}/tables", "type": "query", "description": "取得 POS 桌位列表"},
+        {"name": "show_table_status", "method": "POST", "endpoint": "/shops/{shop_id}/table_status/show", "type": "query", "description": "查詢桌位狀態"},
+        {"name": "update_table_status", "method": "PUT", "endpoint": "/shops/{shop_id}/table_status/update", "type": "write", "description": "更新桌位狀態"}
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Waitlist",
+      "api_prefix": "/api/waitlist/v1",
+      "file": "waitlist_tools.py",
+      "tools": [
+        {"name": "get_waitlist_shop", "method": "GET", "endpoint": "/shops/{shop_id}", "type": "query", "description": "取得候位設定"},
+        {"name": "get_waitlist", "method": "GET", "endpoint": "/shops/{shop_id}/waitlist", "type": "query", "description": "取得候位列表"},
+        {"name": "create_waitlist_entry", "method": "POST", "endpoint": "/shops/{shop_id}/waitlist", "type": "write", "description": "建立候位登記"},
+        {"name": "get_waitlist_entry", "method": "GET", "endpoint": "/shops/{shop_id}/waitlist/{waitlist_id}", "type": "query", "description": "取得候位登記詳情"},
+        {"name": "update_waitlist_entry", "method": "PUT", "endpoint": "/shops/{shop_id}/waitlist/{waitlist_id}", "type": "write", "description": "更新候位登記"},
+        {"name": "cancel_waitlist_entry", "method": "PUT", "endpoint": "/shops/{shop_id}/waitlist/{waitlist_id}/cancel", "type": "write", "description": "取消候位登記"}
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Site Controller",
+      "api_prefix": "/api/site/v1",
+      "file": "site_tools.py",
+      "tools": [
+        {"name": "get_site_shops", "method": "GET", "endpoint": "/shops", "type": "query", "description": "取得店鋪設定列表（含營業時間、桌位配置）"},
+        {"name": "get_site_shop", "method": "GET", "endpoint": "/shops/{shop_id}", "type": "query", "description": "取得單一店鋪詳細設定"}
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Sync",
+      "api_prefix": "/api/sync/v1",
+      "file": "sync_tools.py",
+      "tools": [
+        {"name": "get_webhooks", "method": "GET", "endpoint": "/webhooks", "type": "query", "description": "取得 Webhook 列表"},
+        {"name": "create_webhook", "method": "POST", "endpoint": "/webhooks", "type": "write", "description": "建立 Webhook"},
+        {"name": "get_webhook", "method": "GET", "endpoint": "/webhooks/{webhook_id}", "type": "query", "description": "取得 Webhook 詳情"},
+        {"name": "update_webhook", "method": "PUT", "endpoint": "/webhooks/{webhook_id}", "type": "write", "description": "更新 Webhook"},
+        {"name": "delete_webhook", "method": "DELETE", "endpoint": "/webhooks/{webhook_id}", "type": "write", "description": "刪除 Webhook"},
+        {"name": "get_sync_account", "method": "GET", "endpoint": "/account", "type": "query", "description": "取得同步帳號設定"},
+        {"name": "update_sync_account", "method": "PUT", "endpoint": "/account", "type": "write", "description": "更新同步帳號設定"},
+        {"name": "get_sync_events", "method": "GET", "endpoint": "/sync_events", "type": "query", "description": "取得同步事件列表"},
+        {"name": "get_sync_event", "method": "GET", "endpoint": "/sync_events/{sync_event_id}", "type": "query", "description": "取得同步事件詳情"},
+        {"name": "delete_sync_event", "method": "DELETE", "endpoint": "/sync_events/{sync_event_id}", "type": "write", "description": "刪除同步事件"}
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Messaging",
+      "api_prefix": "/api/messaging/v1",
+      "file": "messaging_tools.py",
+      "tools": [
+        {"name": "get_messaging_shops", "method": "GET", "endpoint": "/shops", "type": "query", "description": "取得訊息通知餐廳列表"},
+        {"name": "get_messaging_shop", "method": "GET", "endpoint": "/shops/{shop_id}", "type": "query", "description": "取得餐廳訊息通知設定"},
+        {"name": "get_messaging_account", "method": "GET", "endpoint": "/account", "type": "query", "description": "取得訊息通知帳號設定"},
+        {"name": "update_messaging_account", "method": "PUT", "endpoint": "/account", "type": "write", "description": "更新訊息通知帳號設定"},
+        {"name": "get_messaging_webhooks", "method": "GET", "endpoint": "/webhooks", "type": "query", "description": "取得訊息 Webhook 列表"},
+        {"name": "create_messaging_webhook", "method": "POST", "endpoint": "/webhooks", "type": "write", "description": "建立訊息 Webhook"},
+        {"name": "get_messaging_webhook", "method": "GET", "endpoint": "/webhooks/{webhook_id}", "type": "query", "description": "取得訊息 Webhook 詳情"},
+        {"name": "update_messaging_webhook", "method": "PUT", "endpoint": "/webhooks/{webhook_id}", "type": "write", "description": "更新訊息 Webhook"},
+        {"name": "delete_messaging_webhook", "method": "DELETE", "endpoint": "/webhooks/{webhook_id}", "type": "write", "description": "刪除訊息 Webhook"},
+        {"name": "get_message_config", "method": "GET", "endpoint": "/configs/{message_type}", "type": "query", "description": "取得訊息類型設定"},
+        {"name": "update_message_config", "method": "PUT", "endpoint": "/configs/{message_type}", "type": "write", "description": "更新訊息類型設定"},
+        {"name": "delete_message_config", "method": "DELETE", "endpoint": "/configs/{message_type}", "type": "write", "description": "刪除訊息類型設定"},
+        {"name": "get_message_events", "method": "GET", "endpoint": "/message_events", "type": "query", "description": "取得訊息事件列表"},
+        {"name": "get_message_event", "method": "GET", "endpoint": "/message_events/{message_event_id}", "type": "query", "description": "取得訊息事件詳情"},
+        {"name": "delete_message_event", "method": "DELETE", "endpoint": "/message_events/{message_event_id}", "type": "write", "description": "刪除訊息事件"}
+      ]
+    }
+  ]
+}

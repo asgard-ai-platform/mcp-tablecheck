@@ -1,0 +1,29 @@
+# 原始 API 文件、PDF（不進 repo，公開摘要放 docs/）
+reference/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables（絕不 commit 真實密鑰）
+.env
+
+# Mock 測試（開發用，不進 repo）
+_tests/
+
+# Claude Code local state
+.claude/*.md
+.claude/*.local.*
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store

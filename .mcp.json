@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mcp-tablecheck": {
+      "command": "python",
+      "args": ["mcp_server.py"],
+      "cwd": "mcp-servers/mcp-tablecheck",
+      "env": {
+        "TABLECHECK_API_KEY": ""
+      }
+    }
+  }
+}

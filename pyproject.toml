@@ -1,0 +1,12 @@
+[project]
+name = "mcp-tablecheck"
+version = "0.1.0"
+description = "TableCheck MCP Server — 餐廳訂位管理平台 API 整合"
+requires-python = ">=3.10"
+dependencies = ["requests", "mcp>=1.6", "pydantic"]
+
+[project.scripts]
+mcp-tablecheck = "mcp_server:main"
+
+[tool.setuptools]
+py-modules = ["mcp_server", "app"]
