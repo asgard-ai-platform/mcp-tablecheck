@@ -1,26 +1,88 @@
 # MCP TableCheck
 
-[![Python](https://img.shields.io/pypi/pyversions/mcp-tablecheck)](https://pypi.org/project/mcp-tablecheck/)
+[![PyPI version](https://img.shields.io/pypi/v/mcp-tablecheck)](https://pypi.org/project/mcp-tablecheck/)
+[![Python versions](https://img.shields.io/pypi/pyversions/mcp-tablecheck)](https://pypi.org/project/mcp-tablecheck/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-tablecheck)](https://github.com/asgard-ai-platform/mcp-tablecheck/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/asgard-ai-platform/mcp-tablecheck)](https://github.com/asgard-ai-platform/mcp-tablecheck/issues)
+[![GitHub last commit](https://img.shields.io/github/last-commit/asgard-ai-platform/mcp-tablecheck)](https://github.com/asgard-ai-platform/mcp-tablecheck/commits/main)
 [![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
-
-Model Context Protocol server for [TableCheck](https://www.tablecheck.com/) — a global restaurant reservation management platform. Exposes 84 API endpoints as AI-callable tools.
 
 [繁體中文](README.zh-TW.md)
 
+An open-source [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server for [TableCheck](https://www.tablecheck.com/), a global restaurant reservation management platform. It exposes 84 TableCheck API endpoints as AI-callable tools.
+
 Part of the [Asgard AI Platform](https://github.com/asgard-ai-platform) open-source ecosystem.
 
-## Features
+## What This Does
 
-- **84 tools** across 10 API categories — directory, availability, booking, CRM, POS, waitlist, messaging, and more
-- **Single API Key auth** — simple `AUTHORIZATION` header for all endpoints
-- **ToolAnnotations** — readOnlyHint, destructiveHint, idempotentHint, openWorldHint per tool
-- **Retry with backoff** — automatic retry for transient failures
-- **stdio JSON-RPC 2.0** — standard MCP transport
+- **84 tools** across 10 API categories: directory, availability, booking, CRM, POS, waitlist, messaging, and more
+- **Single API key auth**: one `AUTHORIZATION` header for all endpoints
+- **ToolAnnotations**: readOnlyHint, destructiveHint, idempotentHint, openWorldHint per tool
+- **Retry with backoff**: automatic retry for transient failures
+- **stdio JSON-RPC 2.0**: standard MCP transport
+- **Python 3.10+**, installable from PyPI as `mcp-tablecheck`
 
-## Tools
+## Quick Start
 
-### Directory (3 tools)
+### Install
+
+```bash
+pip install mcp-tablecheck
+```
+
+Or use uvx (no install needed):
+
+```bash
+uvx mcp-tablecheck
+```
+
+Set your API key:
+
+```bash
+export TABLECHECK_API_KEY=your_api_key_here
+```
+
+| Variable | Description |
+|----------|-------------|
+| `TABLECHECK_API_KEY` | Your TableCheck API key (required) |
+| `TABLECHECK_BASE_URL` | API base URL (optional, default: `https://api.tablecheck.com`) |
+
+### Use with Claude Code
+
+Add the server via the Claude CLI:
+
+```bash
+claude mcp add --transport stdio tablecheck -- uvx mcp-tablecheck
+```
+
+Or with the environment variable inline:
+
+```bash
+claude mcp add --transport stdio tablecheck -e TABLECHECK_API_KEY=your_api_key_here -- uvx mcp-tablecheck
+```
+
+### Use with Claude Desktop
+
+Add to your `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "tablecheck": {
+      "command": "uvx",
+      "args": ["mcp-tablecheck"],
+      "env": {
+        "TABLECHECK_API_KEY": "your_api_key_here"
+      }
+    }
+  }
+}
+```
+
+## Tools (84)
+
+### Directory (3)
 
 | Tool | Method | Description |
 |------|--------|-------------|
@@ -28,7 +90,7 @@ Part of the [Asgard AI Platform](https://github.com/asgard-ai-platform) open-sou
 | `get_shop` | GET | Get restaurant details by ID |
 | `get_cuisines` | GET | List all cuisine types |
 
-### Availability (5 tools)
+### Availability (5)
 
 | Tool | Method | Description |
 |------|--------|-------------|
@@ -38,7 +100,7 @@ Part of the [Asgard AI Platform](https://github.com/asgard-ai-platform) open-sou
 | `get_calendar` | GET | Get shop calendar |
 | `get_availability_tables` | GET | Get available tables |
 
-### Booking (10 tools)
+### Booking (10)
 
 | Tool | Method | Description |
 |------|--------|-------------|
@@ -53,14 +115,14 @@ Part of the [Asgard AI Platform](https://github.com/asgard-ai-platform) open-sou
 | `get_reservation_flags` | GET | Get reservation flags |
 | `get_booking_shops` | GET | List booking shops |
 
-### Web Booking (2 tools)
+### Web Booking (2)
 
 | Tool | Method | Description |
 |------|--------|-------------|
 | `get_web_reservations` | GET | List consumer web reservations |
 | `get_web_reservation` | GET | Get web reservation by ID or reference |
 
-### CRM (19 tools)
+### CRM (19)
 
 | Tool | Method | Description |
 |------|--------|-------------|
@@ -84,7 +146,7 @@ Part of the [Asgard AI Platform](https://github.com/asgard-ai-platform) open-sou
 | `get_crm_shops` | GET | List CRM shops |
 | `get_franchises` | GET | List franchises |
 
-### POS (12 tools)
+### POS (12)
 
 | Tool | Method | Description |
 |------|--------|-------------|
@@ -101,7 +163,7 @@ Part of the [Asgard AI Platform](https://github.com/asgard-ai-platform) open-sou
 | `show_table_status` | POST | Show table status |
 | `update_table_status` | PUT | Update table status |
 
-### Waitlist (6 tools)
+### Waitlist (6)
 
 | Tool | Method | Description |
 |------|--------|-------------|
@@ -112,14 +174,14 @@ Part of the [Asgard AI Platform](https://github.com/asgard-ai-platform) open-sou
 | `update_waitlist_entry` | PUT | Update waitlist entry |
 | `cancel_waitlist_entry` | PUT | Cancel waitlist entry |
 
-### Site Controller (2 tools)
+### Site Controller (2)
 
 | Tool | Method | Description |
 |------|--------|-------------|
 | `get_site_shops` | GET | List site shops |
 | `get_site_shop` | GET | Get site shop details |
 
-### Sync (10 tools)
+### Sync (10)
 
 | Tool | Method | Description |
 |------|--------|-------------|
@@ -134,7 +196,7 @@ Part of the [Asgard AI Platform](https://github.com/asgard-ai-platform) open-sou
 | `get_sync_event` | GET | Get sync event details |
 | `delete_sync_event` | DELETE | Delete sync event |
 
-### Messaging (15 tools)
+### Messaging (15)
 
 | Tool | Method | Description |
 |------|--------|-------------|
@@ -153,60 +215,6 @@ Part of the [Asgard AI Platform](https://github.com/asgard-ai-platform) open-sou
 | `get_message_events` | GET | List message events |
 | `get_message_event` | GET | Get message event details |
 | `delete_message_event` | DELETE | Delete message event |
-
-## Quick Start
-
-### Install from PyPI
-
-```bash
-pip install mcp-tablecheck
-```
-
-### Or clone and install locally
-
-```bash
-git clone https://github.com/asgard-ai-platform/mcp-tablecheck.git
-cd mcp-tablecheck
-uv venv && source .venv/bin/activate
-uv pip install -e .
-```
-
-### Configure
-
-```bash
-cp .env.example .env
-# Edit .env with your TableCheck API key
-```
-
-| Variable | Description |
-|----------|-------------|
-| `TABLECHECK_API_KEY` | Your TableCheck API key (required) |
-| `TABLECHECK_BASE_URL` | API base URL (default: `https://api.tablecheck.com`) |
-
-### Run
-
-```bash
-python mcp_server.py
-```
-
-### Claude Code Integration
-
-This project includes `.mcp.json` for auto-discovery. Add to your Claude Code config:
-
-```json
-{
-  "mcpServers": {
-    "tablecheck": {
-      "command": "python",
-      "args": ["mcp_server.py"],
-      "cwd": "/path/to/mcp-tablecheck",
-      "env": {
-        "TABLECHECK_API_KEY": "your_api_key"
-      }
-    }
-  }
-}
-```
 
 ## Usage Examples
 

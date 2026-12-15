@@ -2,11 +2,34 @@
 name = "mcp-tablecheck"
 version = "0.1.0"
 description = "TableCheck MCP Server — 餐廳訂位管理平台 API 整合"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Asgard AI Platform" }]
 requires-python = ">=3.10"
-dependencies = ["requests", "mcp>=1.6", "pydantic"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = ["requests", "mcp>=1.6,<2", "pydantic"]
 
 [project.scripts]
 mcp-tablecheck = "mcp_server:main"
 
+[project.urls]
+Homepage = "https://github.com/asgard-ai-platform/mcp-tablecheck"
+Repository = "https://github.com/asgard-ai-platform/mcp-tablecheck"
+Issues = "https://github.com/asgard-ai-platform/mcp-tablecheck/issues"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
 [tool.setuptools]
 py-modules = ["mcp_server", "app"]
+
+[tool.setuptools.packages.find]
+include = ["config*", "tools*"]
